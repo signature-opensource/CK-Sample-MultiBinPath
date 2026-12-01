@@ -18,13 +18,14 @@ The types of the packages of the App project (discovered from its folder).
 |---|---|
 | CK.AppIdentity | DevRunningStatus |
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
+| CK.Cris.Executor | CrisExecutionHost |
 | CK.SqlServer.Setup.Model | SqlServer |
 
-## The aspects
+## The real objects
 
-### AppContext aspect `SqlServer`
+### Real object `SqlServer`
 
-Package: `CK.SqlServer.Setup.Model`
+Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
 
 | Key | Value |
 |---|---|
@@ -33,6 +34,16 @@ Package: `CK.SqlServer.Setup.Model`
 | GlobalResolution | `false` *(default)* |
 | IgnoreMissingDependencyIsError | `false` *(default)* |
 
+## The singletons
+
+### Singleton `CrisExecutionHost`
+
+Package: `CK.Cris.Executor`, type: `CK.Cris.CrisExecutionHostConfiguration`
+
+| Key | Value |
+|---|---|
+| ParallelRunnerCount | `1` *(default)* |
+
 ## The party '$Back1'
 
 - Full name: `Sample/MultiBinPath/$Back1/#Dev`
@@ -40,3 +51,9 @@ Package: `CK.SqlServer.Setup.Model`
 ### Feature `HttpEndpoint`
 
 Package: `CK.AppIdentity.HttpEndpoint`
+
+## The other root keys
+
+The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
+
+`Logging`, `CK-Monitoring`
