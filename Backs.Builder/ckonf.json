@@ -2,9 +2,9 @@
   // The configuration of the builder: two Apps (two processes, two parties), each one its ".App" project (its code)
   // and its ".Host" project, whose appsettings.json is generated from its section below (without its compile time keys;
   // the keys of its party go in the "CK-AppIdentity" section).
-  // The Builder aspects: the database of the engine run (engine wide: shared by the two Apps); its connection string is projected in the
-  // "SqlServer" section of the hosts' appsettings.json.
-  "Aspects": {
+  // The configurable real objects of the AppContext: its database ("SqlServer", set up by the build, shared by the two
+  // Apps); its section is projected at the same path in the hosts' appsettings.json ("RealObjects:SqlServer").
+  "RealObjects": {
     "SqlServer": { "DefaultDatabaseConnectionString": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True" }
   },
   "Apps": [
