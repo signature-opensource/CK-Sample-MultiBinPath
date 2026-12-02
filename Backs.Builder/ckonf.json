@@ -1,7 +1,7 @@
 {
   // The configuration of the builder: two Apps (two processes, two parties), each one its ".App" project (its code)
   // and its ".Host" project, whose appsettings.json is generated from its section below (without its compile time keys;
-  // the keys of its party go in the "CK-AppIdentity" section).
+  // its party is its "AppIdentity" section).
   // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer", set up by the build, shared by the two
   // Apps); its section is projected at the same root key in the hosts' appsettings.json ("SqlServer").
   "SqlServer": { "DefaultDatabaseConnectionString": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True" },
@@ -9,10 +9,12 @@
     // A basic configuration with all its defaults.
     {
       "Name": "$Back1",
-      "FullName": "Sample/MultiBinPath/$Back1/#Dev",
-      // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
-      "Local": {
-        "HttpEndpoint": { "Urls": "http://localhost:5401" }
+      "AppIdentity": {
+        "FullName": "Sample/MultiBinPath/$Back1/#Dev",
+        // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
+        "Local": {
+          "HttpEndpoint": { "Urls": "http://localhost:5401" }
+        }
       },
       "Logging": {
         "LogLevel": {
@@ -38,10 +40,12 @@
       // None (the default): the Roslyn compilation is skipped (the "project mode": the source goes to the Host's $StObjGen).
       // Parse: the syntax is checked. Compile: a final assembly is produced.
       "CompileOption": "None",
-      "FullName": "Sample/MultiBinPath/$Back2/#Dev",
-      // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
-      "Local": {
-        "HttpEndpoint": { "Urls": "http://localhost:5402" }
+      "AppIdentity": {
+        "FullName": "Sample/MultiBinPath/$Back2/#Dev",
+        // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
+        "Local": {
+          "HttpEndpoint": { "Urls": "http://localhost:5402" }
+        }
       },
       "Logging": {
         "LogLevel": {
