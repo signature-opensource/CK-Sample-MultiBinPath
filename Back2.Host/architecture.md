@@ -23,6 +23,7 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 | Package | Configurable types |
 |---|---|
 | CK.AppIdentity | DevRunningStatus |
+| CK.AppIdentity.Abstractions | AppIdentity |
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
 | CK.Cris.Executor | CrisExecutionHost |
 | CK.SqlServer.Setup.Model | SqlServer |
@@ -41,6 +42,23 @@ Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
 | IgnoreMissingDependencyIsError | `false` *(default)* |
 
 ## The singletons
+
+### Singleton `AppIdentity`
+
+Package: `CK.AppIdentity.Abstractions`, type: `CK.AppIdentity.AppIdentityConfiguration`
+
+| Key | Value |
+|---|---|
+| FullName | `Sample/MultiBinPath/$Back2/#Dev` |
+| DomainName | *(none)* *(default)* |
+| PartyName | *(none)* *(default)* |
+| EnvironmentName | *(none)* *(default)* |
+| Local | `{"PublicUrl":null,"Features":["HttpEndpoint"]}` |
+| Remotes | `{}` *(default)* |
+| Tenants | `{}` *(default)* |
+| StoreRootPath | *(none)* *(default)* |
+| TrashBinRetention | `7.00:00:00` *(default)* |
+| StrictConfigurationMode | *(none)* *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
