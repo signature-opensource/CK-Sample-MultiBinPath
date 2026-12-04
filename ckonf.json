@@ -1,0 +1,83 @@
+{
+  // The central configuration of the solution: one AppContext with two Apps (two processes, two parties). The ckonf.json
+  // of its Builder (Backs.Builder) is generated from its AppContext below when the Builder runs, then the appsettings.json
+  // of each host, from its App (without the compile time keys; its party is its "AppIdentity" section): edit this file,
+  // not the projections.
+
+  // The full name of each party is derived: "Sample/MultiBinPath/$<Party>/#Dev" (the environment is "#Dev" by default).
+  "Domain": "Sample/MultiBinPath",
+  // The projects of the Apps are named after the domain without this prefix, then the party: the prefix is the whole
+  // domain, so the App "$Back1" is the Back1.App and Back1.Host projects.
+  "GlobalDomainPrefix": "Sample/MultiBinPath",
+
+  // The defaults of every App (an App's own value wins).
+  "Defaults": {
+    "App": {
+      "Logging": { "LogLevel": { "Default": "Warning" } }
+    }
+  },
+
+  "AppContexts": {
+
+    // Without a "RootPath", the Builder of the AppContext is at the root of the solution: Backs.Builder.
+    "Backs": {
+      // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer",
+      // CK.SqlServer.Setup.Model), set up by the build and shared by the two Apps. Its section is projected at the same
+      // root key in the hosts' appsettings.json. Its connection string is a secret: its handle has a development default
+      // (Integrated Security, no password: a risk-free value), used when "#Dev/Secrets.json" doesn't have
+      // "Backs:Database". A deployment never uses it (it gives its own secret).
+      "SqlServer": {
+        "DefaultDatabaseConnectionString": {
+          "$SECRET": "Backs:Database",
+          "$DEV_DEFAULT": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True"
+        }
+      },
+      "Apps": [
+        // A playground: no package in its "Types", its set is every Model package that its App project references.
+        {
+          "Name": "$Back1",
+          "AppIdentity": {
+            // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
+            "Local": {
+              "HttpEndpoint": { "Urls": "http://localhost:5401" }
+            }
+          },
+          "CK-Monitoring": {
+            "Console": true
+          }
+        },
+        // A restricted App: its set is the closure of the packages of its "Types" ("*, Assembly": all the types of the
+        // assembly, with the packages it references) and of its own App project, plus its single types.
+        {
+          "Name": "$Back2",
+          "Types": [
+            "*, CK.AppIdentity.HttpEndpoint",
+            "*, CK.Cris.Authentication",
+            // Single types, with an optional Kind (a combination of the ConfigurableAutoServiceKind flags). These ones are
+            // useless (the engine already registers them): they are good examples. The IActivityMonitor and its
+            // ParallelLogger are scoped services that must be available in all containers.
+            { "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor", "Kind": "IsContainerConfiguredService|IsScoped" },
+            { "Name": "CK.Core.IParallelLogger, CK.ActivityMonitor", "Kind": "IsContainerConfiguredService|IsScoped" }
+          ],
+          // None (the default): the Roslyn compilation is skipped (the "project mode": the source goes to the Host's
+          // $StObjGen). Parse: the syntax is checked. Compile: a final assembly is produced.
+          "CompileOption": "None",
+          "AppIdentity": {
+            "Local": {
+              "HttpEndpoint": { "Urls": "http://localhost:5402" }
+            }
+          },
+          "CK-Monitoring": {
+            "GrandOutput": {
+              "Handlers": {
+                "Console": true,
+                "TextFile": { "Path": "Text" },
+                "BinaryFile": { "Path": "Binary" }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
