@@ -4,7 +4,7 @@
   // its party is its "AppIdentity" section).
   // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer", set up by the build, shared by the two
   // Apps); its section is projected at the same root key in the hosts' appsettings.json ("SqlServer").
-  "SqlServer": { "DefaultDatabaseConnectionString": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True" },
+  "SqlServer": { "DefaultDatabaseConnectionString": { "$SECRET": "SqlServer:DefaultDatabaseConnectionString" } },
   "Apps": [
     // A basic configuration with all its defaults.
     {
