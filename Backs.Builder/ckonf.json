@@ -1,55 +1,54 @@
+// Generated from ../ckonf.json: do not edit.
 {
-  // The configuration of the builder: two Apps (two processes, two parties), each one its ".App" project (its code)
-  // and its ".Host" project, whose appsettings.json is generated from its section below (without its compile time keys;
-  // its party is its "AppIdentity" section).
-  // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer", set up by the build, shared by the two
-  // Apps); its section is projected at the same root key in the hosts' appsettings.json ("SqlServer").
-  "SqlServer": { "DefaultDatabaseConnectionString": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True" },
+  "SqlServer": {
+    "DefaultDatabaseConnectionString": {
+      "$SECRET": "Backs:Database",
+      "$DEV_DEFAULT": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True"
+    }
+  },
   "Apps": [
-    // A basic configuration with all its defaults.
     {
       "Name": "$Back1",
       "AppIdentity": {
         "FullName": "Sample/MultiBinPath/$Back1/#Dev",
-        // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
         "Local": {
-          "HttpEndpoint": { "Urls": "http://localhost:5401" }
-        }
-      },
-      "Logging": {
-        "LogLevel": {
-          "Default": "Warning"
+          "HttpEndpoint": {
+            "Urls": "http://localhost:5401"
+          }
         }
       },
       "CK-Monitoring": {
         "Console": true
+      },
+      "AppProject": "../Back1.App",
+      "HostProject": "../Back1.Host",
+      "Logging": {
+        "LogLevel": {
+          "Default": "Warning"
+        }
       }
     },
     {
       "Name": "$Back2",
-      // Because this configuration uses explicit Types, the assemblies are discovered from its bin folder.
-      "DiscoverAssembliesFromPath": true,
-      // The types that must be explicitly registered regardless of the assemblies (with an optional Kind: a combination
-      // of the ConfigurableAutoServiceKind flags). These ones are useless (the StObjCollector already registers them): they
-      // are good examples. The IActivityMonitor and its ParallelLogger are scoped services that must be available in all
-      // containers.
       "Types": [
-        { "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor", "Kind": "IsContainerConfiguredService|IsScoped" },
-        { "Name": "CK.Core.IParallelLogger, CK.ActivityMonitor", "Kind": "IsContainerConfiguredService|IsScoped" }
+        "*, CK.AppIdentity.HttpEndpoint",
+        "*, CK.Cris.Authentication",
+        {
+          "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor",
+          "Kind": "IsContainerConfiguredService|IsScoped"
+        },
+        {
+          "Name": "CK.Core.IParallelLogger, CK.ActivityMonitor",
+          "Kind": "IsContainerConfiguredService|IsScoped"
+        }
       ],
-      // None (the default): the Roslyn compilation is skipped (the "project mode": the source goes to the Host's $StObjGen).
-      // Parse: the syntax is checked. Compile: a final assembly is produced.
       "CompileOption": "None",
       "AppIdentity": {
         "FullName": "Sample/MultiBinPath/$Back2/#Dev",
-        // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
         "Local": {
-          "HttpEndpoint": { "Urls": "http://localhost:5402" }
-        }
-      },
-      "Logging": {
-        "LogLevel": {
-          "Default": "Warning"
+          "HttpEndpoint": {
+            "Urls": "http://localhost:5402"
+          }
         }
       },
       "CK-Monitoring": {
@@ -63,6 +62,13 @@
               "Path": "Binary"
             }
           }
+        }
+      },
+      "AppProject": "../Back2.App",
+      "HostProject": "../Back2.Host",
+      "Logging": {
+        "LogLevel": {
+          "Default": "Warning"
         }
       }
     }

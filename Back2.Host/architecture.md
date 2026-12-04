@@ -10,13 +10,7 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 
 ## The type set
 
-- Types: `{
-  "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor",
-  "Kind": "IsContainerConfiguredService|IsScoped"
-}`, `{
-  "Name": "CK.Core.IParallelLogger, CK.ActivityMonitor",
-  "Kind": "IsContainerConfiguredService|IsScoped"
-}`
+- Types: `*, CK.AppIdentity.HttpEndpoint`, `*, CK.Cris.Authentication`, `CK.Core.IActivityMonitor, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`, `CK.Core.IParallelLogger, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`
 
 ## The configurable types by package
 
@@ -26,20 +20,6 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 | CK.AppIdentity.Abstractions | AppIdentity |
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
 | CK.Cris.Executor | CrisExecutionHost |
-| CK.SqlServer.Setup.Model | SqlServer |
-
-## The real objects
-
-### Real object `SqlServer`
-
-Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
-
-| Key | Value |
-|---|---|
-| DefaultDatabaseConnectionString | *(secret)* |
-| Databases | *(contains secrets)* *(default)* |
-| GlobalResolution | `false` *(default)* |
-| IgnoreMissingDependencyIsError | `false` *(default)* |
 
 ## The singletons
 
@@ -80,4 +60,4 @@ Package: `CK.AppIdentity.HttpEndpoint`
 
 The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
 
-`Logging`, `CK-Monitoring`
+`CK-Monitoring`, `Logging`
