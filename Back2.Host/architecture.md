@@ -10,7 +10,7 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 
 ## The type set
 
-- Types: `*, CK.AppIdentity.HttpEndpoint`, `*, CK.Cris.Authentication`, `CK.Core.IActivityMonitor, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`, `CK.Core.IParallelLogger, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`
+- Types: `*, CK.AppIdentity.HttpEndpoint`, `*, CK.Cris.Authentication`, `*, CK.DB.User.UserOidc`, `CK.Core.IActivityMonitor, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`, `CK.Core.IParallelLogger, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`
 
 ## The configurable types by package
 
@@ -20,6 +20,20 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 | CK.AppIdentity.Abstractions | AppIdentity |
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
 | CK.Cris.Executor | CrisExecutionHost |
+| CK.SqlServer.Setup.Model | SqlServer |
+
+## The real objects
+
+### Real object `SqlServer`
+
+Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
+
+| Key | Value |
+|---|---|
+| DefaultDatabaseConnectionString | `$SECRET:Backs:Database` (with a development default) |
+| Databases | *(contains secrets)* *(default)* |
+| GlobalResolution | `false` *(default)* |
+| IgnoreMissingDependencyIsError | `false` *(default)* |
 
 ## The singletons
 

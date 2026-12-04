@@ -33,6 +33,7 @@
       "Types": [
         "*, CK.AppIdentity.HttpEndpoint",
         "*, CK.Cris.Authentication",
+        "*, CK.DB.User.UserOidc",
         {
           "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor",
           "Kind": "IsContainerConfiguredService|IsScoped"
