@@ -33,7 +33,8 @@
         }
       },
       "Apps": [
-        // A playground: no package in its "Types", its set is every Model package that its App project references.
+        // The packages of an App are the references of its App project (Back1.App): its set is every Model package that
+        // they bring.
         {
           "Name": "$Back1",
           "AppIdentity": {
@@ -46,15 +47,11 @@
             "Console": true
           }
         },
-        // A restricted App: its set is the closure of the packages of its "Types" ("*, Assembly": all the types of the
-        // assembly, with the packages it references) and of its own App project, plus its single types. It shares the
-        // database of the AppContext through CK.DB.User.UserOidc (and what it brings), without CK.DB.User.UserPassword.
+        // Its App project (Back2.App) references CK.DB.User.UserOidc but not CK.DB.User.UserPassword: it shares the
+        // database of the AppContext with a smaller set. Its "Types" adds single types.
         {
           "Name": "$Back2",
           "Types": [
-            "*, CK.AppIdentity.HttpEndpoint",
-            "*, CK.Cris.Authentication",
-            "*, CK.DB.User.UserOidc",
             // Single types, with an optional Kind (a combination of the ConfigurableAutoServiceKind flags). These ones are
             // useless (the engine already registers them): they are good examples. The IActivityMonitor and its
             // ParallelLogger are scoped services that must be available in all containers.
