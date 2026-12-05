@@ -48,16 +48,9 @@
           }
         },
         // Its App project (Back2.App) references CK.DB.User.UserOidc but not CK.DB.User.UserPassword: it shares the
-        // database of the AppContext with a smaller set. Its "Types" adds single types.
+        // database of the AppContext with a smaller set.
         {
           "Name": "$Back2",
-          "Types": [
-            // Single types, with an optional Kind (a combination of the ConfigurableAutoServiceKind flags). These ones are
-            // useless (the engine already registers them): they are good examples. The IActivityMonitor and its
-            // ParallelLogger are scoped services that must be available in all containers.
-            { "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor", "Kind": "IsContainerConfiguredService|IsScoped" },
-            { "Name": "CK.Core.IParallelLogger, CK.ActivityMonitor", "Kind": "IsContainerConfiguredService|IsScoped" }
-          ],
           // None (the default): the Roslyn compilation is skipped (the "project mode": the source goes to the Host's
           // $StObjGen). Parse: the syntax is checked. Compile: a final assembly is produced.
           "CompileOption": "None",

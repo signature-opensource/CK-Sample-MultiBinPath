@@ -30,16 +30,6 @@
     },
     {
       "Name": "$Back2",
-      "Types": [
-        {
-          "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor",
-          "Kind": "IsContainerConfiguredService|IsScoped"
-        },
-        {
-          "Name": "CK.Core.IParallelLogger, CK.ActivityMonitor",
-          "Kind": "IsContainerConfiguredService|IsScoped"
-        }
-      ],
       "CompileOption": "None",
       "AppIdentity": {
         "FullName": "Sample/MultiBinPath/$Back2/#Dev",

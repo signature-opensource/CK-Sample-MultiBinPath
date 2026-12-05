@@ -12,8 +12,6 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 
 The types of the Model packages that the App project references (its heads and what they bring).
 
-- Types: `CK.Core.IActivityMonitor, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`, `CK.Core.IParallelLogger, CK.ActivityMonitor (IsContainerConfiguredService|IsScoped)`
-
 ## The configurable types by package
 
 | Package | Configurable types |
