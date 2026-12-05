@@ -6,9 +6,8 @@
       "$DEV_DEFAULT": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True"
     }
   },
-  "Apps": [
-    {
-      "Name": "$Back1",
+  "Apps": {
+    "$Back1": {
       "AppIdentity": {
         "FullName": "Sample/MultiBinPath/$Back1/#Dev",
         "Local": {
@@ -28,8 +27,7 @@
         }
       }
     },
-    {
-      "Name": "$Back2",
+    "$Back2": {
       "CompileOption": "None",
       "AppIdentity": {
         "FullName": "Sample/MultiBinPath/$Back2/#Dev",
@@ -60,5 +58,5 @@
         }
       }
     }
-  ]
+  }
 }

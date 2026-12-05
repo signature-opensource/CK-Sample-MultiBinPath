@@ -32,11 +32,11 @@
           "$DEV_DEFAULT": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True"
         }
       },
-      "Apps": [
+      // The Apps, keyed by their name (a deployment overlay changes one App and keeps the other).
+      "Apps": {
         // The packages of an App are the references of its App project (Back1.App): its set is every Model package that
         // they bring.
-        {
-          "Name": "$Back1",
+        "$Back1": {
           "AppIdentity": {
             // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
             "Local": {
@@ -49,8 +49,7 @@
         },
         // Its App project (Back2.App) references CK.DB.User.UserOidc but not CK.DB.User.UserPassword: it shares the
         // database of the AppContext with a smaller set.
-        {
-          "Name": "$Back2",
+        "$Back2": {
           // None (the default): the Roslyn compilation is skipped (the "project mode": the source goes to the Host's
           // $StObjGen). Parse: the syntax is checked. Compile: a final assembly is produced.
           "CompileOption": "None",
@@ -69,7 +68,7 @@
             }
           }
         }
-      ]
+      }
     }
   }
 }
