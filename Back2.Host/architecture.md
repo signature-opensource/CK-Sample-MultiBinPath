@@ -10,13 +10,7 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 
 ## The type set
 
-- Types: `{
-  "Name": "CK.Core.IActivityMonitor, CK.ActivityMonitor",
-  "Kind": "IsContainerConfiguredService|IsScoped"
-}`, `{
-  "Name": "CK.Core.IParallelLogger, CK.ActivityMonitor",
-  "Kind": "IsContainerConfiguredService|IsScoped"
-}`
+The types of the Model packages that the App project references (its heads and what they bring).
 
 ## The configurable types by package
 
@@ -36,7 +30,7 @@ Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
 
 | Key | Value |
 |---|---|
-| DefaultDatabaseConnectionString | `$SECRET:SqlServer:DefaultDatabaseConnectionString` |
+| DefaultDatabaseConnectionString | `$SECRET:Backs:Database` (with a development default) |
 | Databases | *(contains secrets)* *(default)* |
 | GlobalResolution | `false` *(default)* |
 | IgnoreMissingDependencyIsError | `false` *(default)* |
@@ -80,4 +74,4 @@ Package: `CK.AppIdentity.HttpEndpoint`
 
 The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
 
-`Logging`, `CK-Monitoring`
+`CK-Monitoring`, `Logging`

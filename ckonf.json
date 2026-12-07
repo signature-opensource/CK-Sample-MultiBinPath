@@ -1,0 +1,74 @@
+{
+  // The central configuration of the solution: one AppContext with two Apps (two processes, two parties). The ckonf.json
+  // of its Builder (Backs.Builder) is generated from its AppContext below when the Builder runs, then the appsettings.json
+  // of each host, from its App (without the compile time keys; its party is its "AppIdentity" section): edit this file,
+  // not the projections.
+
+  // The full name of each party is derived: "Sample/MultiBinPath/$<Party>/#Dev" (the environment is "#Dev" by default).
+  "Domain": "Sample/MultiBinPath",
+  // The projects of the Apps are named after the domain without this prefix, then the party: the prefix is the whole
+  // domain, so the App "$Back1" is the Back1.App and Back1.Host projects.
+  "GlobalDomainPrefix": "Sample/MultiBinPath",
+
+  // The defaults of every App (an App's own value wins).
+  "Defaults": {
+    "App": {
+      "Logging": { "LogLevel": { "Default": "Warning" } }
+    }
+  },
+
+  "AppContexts": {
+
+    // Without a "RootPath", the Builder of the AppContext is at the root of the solution: Backs.Builder.
+    "Backs": {
+      // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer",
+      // CK.SqlServer.Setup.Model), set up by the build and shared by the two Apps. Its section is projected at the same
+      // root key in the hosts' appsettings.json. Its connection string is a secret: its handle has a development default
+      // (Integrated Security, no password: a risk-free value), used when "#Dev/Secrets.json" doesn't have
+      // "Backs:Database". A deployment never uses it (it gives its own secret).
+      "SqlServer": {
+        "DefaultDatabaseConnectionString": {
+          "$SECRET": "Backs:Database",
+          "$DEV_DEFAULT": "Data Source=.;Initial Catalog=MultiBinPathDB;Integrated Security=True;TrustServerCertificate=True"
+        }
+      },
+      // The Apps, keyed by their name (a deployment overlay changes one App and keeps the other).
+      "Apps": {
+        // The packages of an App are the references of its App project (Back1.App): its set is every Model package that
+        // they bring.
+        "$Back1": {
+          "AppIdentity": {
+            // A web server: the "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
+            "Local": {
+              "HttpEndpoint": { "Urls": "http://localhost:5401" }
+            }
+          },
+          "CK-Monitoring": {
+            "Console": true
+          }
+        },
+        // Its App project (Back2.App) references CK.DB.User.UserOidc but not CK.DB.User.UserPassword: it shares the
+        // database of the AppContext with a smaller set.
+        "$Back2": {
+          // None (the default): the Roslyn compilation is skipped (the "project mode": the source goes to the Host's
+          // $StObjGen). Parse: the syntax is checked. Compile: a final assembly is produced.
+          "CompileOption": "None",
+          "AppIdentity": {
+            "Local": {
+              "HttpEndpoint": { "Urls": "http://localhost:5402" }
+            }
+          },
+          "CK-Monitoring": {
+            "GrandOutput": {
+              "Handlers": {
+                "Console": true,
+                "TextFile": { "Path": "Text" },
+                "BinaryFile": { "Path": "Binary" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
