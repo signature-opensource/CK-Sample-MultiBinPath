@@ -70,6 +70,51 @@ Package: `CK.Cris.Executor`, type: `CK.Cris.CrisExecutionHostConfiguration`
 
 Package: `CK.AppIdentity.HttpEndpoint`
 
+## The Cris commands
+
+### The commands
+
+| Command | Exposure | Handler |
+|---|---|---|
+| `Back1.App.IMyCommand` | Public | `Back1.App.MyCommandHandler.Handle` |
+| `CK.Cris.AmbientValues.IAmbientValuesCollectCommand` | Public | `CK.Cris.AmbientValues.AmbientValuesService.GetValues` |
+| `CK.IO.Actor.IAddMemberToGroupCommand` | Public | `CK.DB.Actor.GroupTable.AddMemberAsync` |
+| `CK.IO.Actor.ICheckUserNameAvailabilityCommand` | Public | `CK.DB.Actor.UserTable.CheckUserNameAvailabilityAsync` |
+| `CK.IO.Actor.IClearMemberGroupsCommand` | Public | `CK.DB.Actor.UserTable.RemoveFromAllGroupsAsync` |
+| `CK.IO.Actor.ICreateGroupCommand` | Public | `CK.DB.Actor.GroupTable.CreateGroupAsync` |
+| `CK.IO.Actor.ICreateUserCommand` | Public | `CK.DB.Actor.UserTable.CreateUserAsync` |
+| `CK.IO.Actor.IDestroyGroupCommand` | Public | `CK.DB.Actor.GroupTable.DestroyGroupAsync` |
+| `CK.IO.Actor.IDestroyUserCommand` | Public | `CK.DB.Actor.UserTable.DestroyUserAsync` |
+| `CK.IO.Actor.IGetUserProfileQCommand` | Public | `CK.DB.Actor.UserTable.ReadUserProfileAsync` |
+| `CK.IO.Actor.IRemoveAllMembersFromGroupCommand` | Public | `CK.DB.Actor.GroupTable.RemoveAllMembersAsync` |
+| `CK.IO.Actor.IRemoveMemberFromGroupCommand` | Public | `CK.DB.Actor.GroupTable.RemoveMemberAsync` |
+| `CK.IO.Actor.ISetUserNameCommand` | Public | `CK.DB.Actor.UserTable.UserNameSetAsync` |
+| `CK.IO.Authentication.Basic.IBasicLoginCommand` | Public | *not handled* |
+| `CK.IO.Authentication.IClearImpersonationCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IClearImpersonationOperationCommand` | Internal | *not handled* |
+| `CK.IO.Authentication.ICompleteRemoteLoginOperationCommand` | Internal | *not handled* |
+| `CK.IO.Authentication.IGetLoginSchemesQCommand` | Public | *not handled* |
+| `CK.IO.Authentication.IImpersonateCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IImpersonateOperationCommand` | Internal | *not handled* |
+| `CK.IO.Authentication.ILogoutSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.ILogoutSessionOperationCommand` | Internal | *not handled* |
+| `CK.IO.Authentication.IOpenSessionOperationCommand` | Internal | *not handled* |
+| `CK.IO.Authentication.IRefreshSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IRefreshSessionOperationCommand` | Internal | *not handled* |
+| `CK.IO.Authentication.IRemoteLoginCallbackCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IStartLoginCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IStartRemoteLoginOperationCommand` | Internal | *not handled* |
+| `CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand` | Public | `CK.DB.User.UserOidc.Package.HandleGetOidcIdentitiesAsync` |
+| `CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand` | Public | `CK.DB.User.UserOidc.Package.HandleUnlinkOidcIdentityAsync` |
+| `CK.IO.User.UserPassword.IAddPasswordCommand` | Public | `CK.DB.User.UserPassword.Package.HandleAddPasswordAsync` |
+| `CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand` | Public | `CK.DB.User.UserPassword.Package.HandleCreateOrUpdatePasswordAsync` |
+| `CK.IO.User.UserPassword.IRemovePasswordCommand` | Public | `CK.DB.User.UserPassword.Package.HandleRemovePasswordAsync` |
+| `CK.IO.User.UserPassword.ISetPasswordCommand` | Public | `CK.DB.User.UserPassword.Package.HandleSetPasswordCommandAsync` |
+
+### The events
+
+*(none)*
+
 ## The other root keys
 
 The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
