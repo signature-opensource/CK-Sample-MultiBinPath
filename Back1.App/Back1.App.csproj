@@ -7,8 +7,8 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="CK.AppIdentity.HttpEndpoint" Version="25.0.0-0.uc.7.ci.157" />
-    <PackageReference Include="CK.Cris.Authentication" Version="3.0.0-0.uc.7.ci.19" />
-    <PackageReference Include="CK.DB.User.UserOidc" Version="31.0.0-0.uc.7.ci.14" />
-    <PackageReference Include="CK.DB.User.UserPassword" Version="31.0.0-0.uc.7.ci.14" />
+    <PackageReference Include="CK.Cris.Authentication" Version="3.0.0-0.uc.7.ci.20" />
+    <PackageReference Include="CK.DB.User.UserOidc" Version="31.0.0-0.uc.7.ci.15" />
+    <PackageReference Include="CK.DB.User.UserPassword" Version="31.0.0-0.uc.7.ci.15" />
   </ItemGroup>
 </Project>
