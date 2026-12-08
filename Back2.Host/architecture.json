@@ -402,7 +402,7 @@
         "Name": "CK.IO.Authentication.IGetLoginSchemesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "IList\u003CCK.IO.Authentication.ILoginSchemeInfo\u003E?",
+        "Result": "IList<CK.IO.Authentication.ILoginSchemeInfo>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -582,7 +582,7 @@
         "Name": "CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.User.UserOidc.IUserOidcIdentity\u003E?",
+        "Result": "List<CK.IO.User.UserOidc.IUserOidcIdentity>?",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId"
