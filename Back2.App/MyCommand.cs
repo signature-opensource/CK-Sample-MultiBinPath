@@ -5,7 +5,7 @@ using System.ComponentModel;
 
 namespace Back2.App;
 
-public interface IMyCommand : ICommandAuthDeviceId, ICommandAuthNormal
+public partial interface IMyCommand : ICommandAuthDeviceId, ICommandAuthNormal
 {
     [DefaultValue("Hello World!")]
     string Message { get; set; }
