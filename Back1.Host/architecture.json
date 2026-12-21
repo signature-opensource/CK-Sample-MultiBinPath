@@ -29,7 +29,7 @@
         "Name": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.AmbientValues.IAmbientValues?",
+        "Result": "CK.Cris.AmbientValues.IAmbientValues",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -49,7 +49,7 @@
         "Name": "CK.IO.Actor.IAddMemberToGroupCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -102,7 +102,7 @@
         "Name": "CK.IO.Actor.IClearMemberGroupsCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -131,7 +131,7 @@
         "Name": "CK.IO.Actor.ICreateGroupCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Actor.ICreateGroupCommandResult?",
+        "Result": "CK.IO.Actor.ICreateGroupCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -160,7 +160,7 @@
         "Name": "CK.IO.Actor.ICreateUserCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Actor.ICreateUserCommandResult?",
+        "Result": "CK.IO.Actor.ICreateUserCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -189,7 +189,7 @@
         "Name": "CK.IO.Actor.IDestroyGroupCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -218,7 +218,7 @@
         "Name": "CK.IO.Actor.IDestroyUserCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -270,7 +270,7 @@
         "Name": "CK.IO.Actor.IRemoveAllMembersFromGroupCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -299,7 +299,7 @@
         "Name": "CK.IO.Actor.IRemoveMemberFromGroupCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -328,7 +328,7 @@
         "Name": "CK.IO.Actor.ISetUserNameCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Actor.ISetUserNameCommandResult?",
+        "Result": "CK.IO.Actor.ISetUserNameCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -357,7 +357,7 @@
         "Name": "CK.IO.Authentication.Basic.IBasicLoginCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Result": "CK.IO.Authentication.ISessionResult",
         "Sensitive": true,
         "AmbientValues": [],
         "Handler": null,
@@ -374,7 +374,7 @@
         "Name": "CK.IO.Authentication.IClearImpersonationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Result": "CK.IO.Authentication.ISessionResult",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -391,7 +391,7 @@
         "Name": "CK.IO.Authentication.IClearImpersonationOperationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Result": "CK.IO.Authentication.ISessionOperationResult",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -405,7 +405,7 @@
         "Name": "CK.IO.Authentication.ICompleteRemoteLoginOperationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Result": "CK.IO.Authentication.ISessionOperationResult",
         "Sensitive": true,
         "AmbientValues": [],
         "Handler": null,
@@ -419,7 +419,7 @@
         "Name": "CK.IO.Authentication.IGetLoginSchemesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "IList<CK.IO.Authentication.ILoginSchemeInfo>?",
+        "Result": "IList<CK.IO.Authentication.ILoginSchemeInfo>",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -433,7 +433,7 @@
         "Name": "CK.IO.Authentication.IImpersonateCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Result": "CK.IO.Authentication.ISessionResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId"
@@ -456,7 +456,7 @@
         "Name": "CK.IO.Authentication.IImpersonateOperationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Result": "CK.IO.Authentication.ISessionOperationResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId"
@@ -490,7 +490,7 @@
         "Name": "CK.IO.Authentication.ILogoutSessionOperationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Result": "CK.IO.Authentication.ISessionOperationResult",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -504,7 +504,7 @@
         "Name": "CK.IO.Authentication.IOpenSessionOperationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Result": "CK.IO.Authentication.ISessionOperationResult",
         "Sensitive": true,
         "AmbientValues": [],
         "Handler": null,
@@ -518,7 +518,7 @@
         "Name": "CK.IO.Authentication.IRefreshSessionCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Result": "CK.IO.Authentication.ISessionResult",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -535,7 +535,7 @@
         "Name": "CK.IO.Authentication.IRefreshSessionOperationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Result": "CK.IO.Authentication.ISessionOperationResult",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -549,7 +549,7 @@
         "Name": "CK.IO.Authentication.IRemoteLoginCallbackCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Result": "CK.IO.Authentication.ISessionResult",
         "Sensitive": true,
         "AmbientValues": [],
         "Handler": {
@@ -599,7 +599,7 @@
         "Name": "CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List<CK.IO.User.UserOidc.IUserOidcIdentity>?",
+        "Result": "List<CK.IO.User.UserOidc.IUserOidcIdentity>",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId"
@@ -622,7 +622,7 @@
         "Name": "CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActualActorId",
@@ -653,7 +653,7 @@
         "Name": "CK.IO.User.UserPassword.IAddPasswordCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": true,
         "AmbientValues": [
           "ActualActorId",
@@ -684,7 +684,7 @@
         "Name": "CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -713,7 +713,7 @@
         "Name": "CK.IO.User.UserPassword.IRemovePasswordCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActualActorId",
@@ -744,7 +744,7 @@
         "Name": "CK.IO.User.UserPassword.ISetPasswordCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Result": "CK.Cris.ICrisBasicCommandResult",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
