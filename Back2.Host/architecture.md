@@ -109,7 +109,7 @@ Package: `CK.AppIdentity.HttpEndpoint`
 | `CK.IO.Authentication.IOpenSessionOperationCommand` | Internal | *not handled* |
 | `CK.IO.Authentication.IRefreshSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
 | `CK.IO.Authentication.IRefreshSessionOperationCommand` | Internal | *not handled* |
-| `CK.IO.Authentication.IRemoteLoginCallbackCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IRemoteLoginCallbackCommand` | Internal | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
 | `CK.IO.Authentication.IStartLoginCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
 | `CK.IO.Authentication.IStartRemoteLoginOperationCommand` | Internal | *not handled* |
 | `CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand` | Public | `CK.DB.User.UserOidc.Package.HandleGetOidcIdentitiesAsync` |
